@@ -103,13 +103,15 @@
             this.PNL_TEMPERATURE_GRAPH.Location = new System.Drawing.Point(0, 0);
             this.PNL_TEMPERATURE_GRAPH.Size = new System.Drawing.Size(0, 0);
             this.PNL_TEMPERATURE_GRAPH.Text = "";
-            this.PNL_TEMPERATURE_GRAPH.Dock = System.Windows.Forms.DockStyle.Fill;            this.GRP_TEMPERATURE_GRAPH.Controls.Add(this.PNL_TEMPERATURE_GRAPH);
+            this.PNL_TEMPERATURE_GRAPH.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.GRP_TEMPERATURE_GRAPH.Controls.Add(this.PNL_TEMPERATURE_GRAPH);
             this.LBL_GRAPH_PLACEHOLDER = new System.Windows.Forms.Label();
             this.LBL_GRAPH_PLACEHOLDER.Name = "LBL_GRAPH_PLACEHOLDER";
             this.LBL_GRAPH_PLACEHOLDER.Location = new System.Drawing.Point(0, 0);
             this.LBL_GRAPH_PLACEHOLDER.Size = new System.Drawing.Size(0, 0);
             this.LBL_GRAPH_PLACEHOLDER.Text = "측정 시각 · 온도(℃)";
-            this.LBL_GRAPH_PLACEHOLDER.Dock = System.Windows.Forms.DockStyle.Fill;this.LBL_GRAPH_PLACEHOLDER.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.LBL_GRAPH_PLACEHOLDER.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.LBL_GRAPH_PLACEHOLDER.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.PNL_TEMPERATURE_GRAPH.Controls.Add(this.LBL_GRAPH_PLACEHOLDER);
             this.GRP_KAKAO_ALERT = new System.Windows.Forms.GroupBox();
             this.GRP_KAKAO_ALERT.Name = "GRP_KAKAO_ALERT";

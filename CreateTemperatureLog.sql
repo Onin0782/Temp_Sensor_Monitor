@@ -1,4 +1,4 @@
-IF DB_ID(N'TempSensorMonitor') IS NULL
+﻿IF DB_ID(N'TempSensorMonitor') IS NULL
     CREATE DATABASE [TempSensorMonitor];
 GO
 

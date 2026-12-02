@@ -11,7 +11,8 @@ namespace Temp_Sensor_Monitor
     {
         internal static SqlConnection Connect()
         {
-            return new SqlConnection(ConfigurationManager.ConnectionStrings["TemperatureLog"].ConnectionString);
+            string connectionString = ConfigurationManager.ConnectionStrings["TemperatureLog"].ConnectionString;
+            return new SqlConnection(connectionString);
         }
 
         internal static async Task SaveAsync(DateTime measuredAtUtc, float temperature, CancellationToken token)

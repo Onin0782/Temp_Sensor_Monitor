@@ -1,20 +1,10 @@
 ﻿using System;
 using System.Windows.Forms;
-using System.Xml.Linq;
 
 namespace Temp_Sensor_Monitor
 {
     public partial class Main : Form
     {
-        private readonly AdminAccounts accounts;
-        private readonly XElement currentAdmin;
-
-        internal Main(AdminAccounts accounts, XElement currentAdmin) : this()
-        {
-            this.accounts = accounts;
-            this.currentAdmin = currentAdmin;
-        }
-
         public Main()
         {
             InitializeComponent();
@@ -22,36 +12,43 @@ namespace Temp_Sensor_Monitor
 
         private void OpenTemperatureMonitor(object sender, EventArgs e)
         {
-            OpenChild(() => new Temp_Time());
+            if (!ActivateChild(typeof(Temp_Time)))
+            {
+                ShowChild(new Temp_Time());
+            }
         }
 
         private void OpenTemperatureLog(object sender, EventArgs e)
         {
-            OpenChild(() => new Temp_Log());
+            if (!ActivateChild(typeof(Temp_Log)))
+            {
+                ShowChild(new Temp_Log());
+            }
         }
 
-        private void OpenAdminSettings(object sender, EventArgs e)
-        {
-            OpenChild(() => new Admin_Setting(accounts, currentAdmin));
-        }
-
-        private void OpenChild<T>(Func<T> createScreen) where T : Form
+        private bool ActivateChild(Type screenType)
         {
             foreach (Form child in MdiChildren)
             {
-                if (child is T)
+                if (child.GetType() != screenType)
                 {
-                    if (child.WindowState == FormWindowState.Minimized)
-                    {
-                        child.WindowState = FormWindowState.Normal;
-                    }
-
-                    child.Activate();
-                    return;
+                    continue;
                 }
+
+                if (child.WindowState == FormWindowState.Minimized)
+                {
+                    child.WindowState = FormWindowState.Normal;
+                }
+
+                child.Activate();
+                return true;
             }
 
-            var screen = createScreen();
+            return false;
+        }
+
+        private void ShowChild(Form screen)
+        {
             screen.MdiParent = this;
             screen.Show();
         }
