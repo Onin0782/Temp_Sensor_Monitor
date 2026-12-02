@@ -1,4 +1,4 @@
-癤퓎sing System;
+using System;
 using System.Windows.Forms;
 
 namespace Temp_Sensor_Monitor
@@ -9,48 +9,20 @@ namespace Temp_Sensor_Monitor
         {
             InitializeComponent();
         }
-        // 
+        // 온도 모니터링
         private void OpenTemperatureMonitor(object sender, EventArgs e)
         {
-            if (!ActivateChild(typeof(Temp_Time)))
-            {
-                ShowChild(new Temp_Time());
-            }
+            Temp_Time temperatureWindow = new Temp_Time();
+            temperatureWindow.MdiParent = this;
+            temperatureWindow.Show();
         }
 
+        // 온도 로그
         private void OpenTemperatureLog(object sender, EventArgs e)
         {
-            if (!ActivateChild(typeof(Temp_Log)))
-            {
-                ShowChild(new Temp_Log());
-            }
-        }
-
-        private bool ActivateChild(Type screenType)
-        {
-            foreach (Form child in MdiChildren)
-            {
-                if (child.GetType() != screenType)
-                {
-                    continue;
-                }
-
-                if (child.WindowState == FormWindowState.Minimized)
-                {
-                    child.WindowState = FormWindowState.Normal;
-                }
-
-                child.Activate();
-                return true;
-            }
-
-            return false;
-        }
-
-        private void ShowChild(Form screen)
-        {
-            screen.MdiParent = this;
-            screen.Show();
+            Temp_Log logWindow = new Temp_Log();
+            logWindow.MdiParent = this;
+            logWindow.Show();
         }
     }
 }

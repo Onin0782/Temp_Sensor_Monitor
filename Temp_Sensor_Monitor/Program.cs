@@ -6,7 +6,6 @@ namespace Temp_Sensor_Monitor
 {
     internal static class Program
     {
-        [STAThread]
         static void Main()
         {
             Application.EnableVisualStyles();
