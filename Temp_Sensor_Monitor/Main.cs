@@ -9,7 +9,7 @@ namespace Temp_Sensor_Monitor
         {
             InitializeComponent();
         }
-
+        // 
         private void OpenTemperatureMonitor(object sender, EventArgs e)
         {
             if (!ActivateChild(typeof(Temp_Time)))
